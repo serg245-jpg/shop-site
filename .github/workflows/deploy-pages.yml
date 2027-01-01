@@ -26,8 +26,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
-      - run: npm ci
+      # package-lock.json в репозитории нет, поэтому ставим зависимости
+      # через npm install (npm ci и кэш npm требуют lock-файл).
+      - run: npm install --no-audit --no-fund
       - run: npm run build -- --base=/shop-site/
       - uses: actions/upload-pages-artifact@v3
         with:
